@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto text-center bg-white p-8 rounded-2xl shadow-sm border border-gray-100 my-16">
+    <div
+        class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+        ⏳</div>
+    <h2 class="text-2xl font-bold text-gray-900 mb-2">Payment Pending Approval</h2>
+    <p class="text-gray-600 text-sm mb-6">We have received your transaction ID. Our team will verify the payment against
+        number <strong>01897204672</strong> and approve your order shortly.</p>
+    <a href="{% url 'home' %}"
+        class="inline-block bg-indigo-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition">Return
+        to Home</a>
+</div>
+{% endblock %}

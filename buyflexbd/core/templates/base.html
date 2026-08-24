@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex flex-col min-h-screen bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Include Header -->
+    {% include 'header.html' %}
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        {% block content %}
+        <!-- Child templates will populate this area -->
+        {% endblock %}
+    </main>
+
+    <!-- Include Footer -->
+    {% include 'footer.html' %}
+
+</body>
+
+</html>

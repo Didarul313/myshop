@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}MFS Checkout | My Website{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 my-10">
+    <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">Manual MFS Checkout</h2>
+        <p class="text-sm text-gray-600 mt-1">Pay via bKash, Nagad, or Upay using Send Money.</p>
+    </div>
+
+    <!-- Step-by-Step Payment Instructions Box -->
+    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-5 mb-6 text-sm text-indigo-900 space-y-3">
+        <h3 class="font-bold text-indigo-950">Payment Instructions:</h3>
+        <ol class="list-decimal list-inside space-y-1 text-xs md:text-sm">
+            <li>Open your bKash, Nagad, or Upay app.</li>
+            <li>Select the <strong>Send Money</strong> option.</li>
+            <li>Enter our merchant/personal number:
+                <span
+                    class="bg-white font-mono font-bold px-2 py-0.5 rounded text-indigo-600 select-all border border-indigo-200">01897204672</span>
+            </li>
+            <li>Send the exact amount: <strong class="text-gray-900">$29.00</strong></li>
+            <li>Copy the <strong>Transaction ID (TrxID)</strong> from your confirmation SMS and submit it below.</li>
+        </ol>
+    </div>
+
+    <!-- Form Submission -->
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="text-xs text-red-600 bg-red-50 p-3 rounded-lg border border-red-200">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        {% for field in form %}
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.errors %}
+            <p class="text-xs text-red-600 mt-1">{{ field.errors.0 }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit"
+            class="w-full bg-indigo-600 text-white font-medium py-3 rounded-lg shadow hover:bg-indigo-700 transition text-center block mt-6">
+            Submit Transaction for Verification
+        </button>
+    </form>
+</div>
+{% endblock %}
